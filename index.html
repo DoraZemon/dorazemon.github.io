@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Dora Zemon 的个人网站。记录工程实践，分享摄影与每周的生活片段。">
+  <meta name="theme-color" content="#fcfcfa">
+  <title>Dora Zemon · 工程、摄影与周记</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    try {
+      if (localStorage.getItem('dz-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body class="home">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="diagonal" viewBox="0 0 24 24">
+      <path d="M5 19 19 5M6 5h13v13"/>
+    </symbol>
+    <symbol id="spark" viewBox="0 0 11 11">
+      <path fill="currentColor" d="M5 0h1v3h1v1h1v1h3v1H8v1H7v1H6v3H5V8H4V7H3V6H0V5h3V4h1V3h1z"/>
+    </symbol>
+  </svg>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="wrap topbar">
+    <a class="brand" href="index.html" aria-label="Dora Zemon 首页">
+      <svg viewBox="0 0 22 10" fill="currentColor" aria-hidden="true">
+        <path fill-rule="evenodd" d="M0 0h6v1h1v1h1v6H7v1H6v1H0zm3 2v6h2V2z"/>
+        <path d="M9 0h8v3h-1v1h-1v1h-1v1h-1v1h-1v1h5v2H9V7h1V6h1V5h1V4h1V3h1V2H9z"/>
+        <path class="brand-dot" d="M19 7h3v3h-3z"/>
+      </svg>
+    </a>
+    <nav aria-label="主导航">
+      <a href="index.html" aria-current="page">首页</a>
+      <a href="engineering.html">工程</a>
+      <a href="photography.html">摄影</a>
+      <a href="journal.html">周记</a>
+    </nav>
+    <div class="tools">
+      <button id="theme" aria-label="切换到深色模式" title="切换到深色模式">
+        <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.9 13.15A9.05 9.05 0 0 1 10.85 3.1 9 9 0 1 0 20.9 13.15Z"/>
+        </svg>
+        <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.3"/>
+          <path d="M12 1v2M12 21v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="wrap intro" aria-labelledby="name" tabindex="-1">
+    <div class="intro-copy">
+      <p class="greeting">
+        <svg class="wave" viewBox="0 0 28 28" aria-hidden="true">
+          <path fill="currentColor" d="M3 3h1v1h1v1H4V4H3zM1 7h3v1H1zm6-6h1v3H7zm14 22h1v1h-1zm1-1h1v1h-1zm1-1h1v1h-1zm1-2h1v2h-1zm1-2h1v2h-1z"/>
+          <path fill="currentColor" d="M9 3h3v2h1V2h3v2h1v3h1V5h3v2h1v4h1v6h-1v2h-1v2h-2v2h-2v1h-2v1H9v-1H7v-2H6v-2H4v-1H3v-2H2v-3h3v1h2v-1H6v-2H5v-2H4V7h3v1h1v2h1V8H8V6H7V4h2z"/>
+          <path fill="#ffbb54" d="M10 4h1v2h1v2h1v2h1v2h1V9h-1V6h-1V3h2v2h1v3h1v3h1v2h1v-3h-1V6h2v2h1v4h1v4h-1v2h-1v2h-2v2h-2v1h-2v1h-4v-1H8v-2H7v-2H5v-1H4v-2H3v-1h2v1h2v1h2v-2H8v-2H7v-2H6V9H5V8h2v2h1v1h1v2h1v1h1v-2h-1v-2H9V7H8V5h2z"/>
+          <path fill="#f47a2f" d="M9 18h2v-2h2v-1h3v1h-2v1h-2v2h-2v2H9zm5 5h2v-1h2v-2h2v-2h1v-2h1v-3h-1v2h-1v2h-1v2h-2v2h-2v1h-5v1z"/>
+        </svg>
+        你好，我是
+      </p>
+      <h1 id="name" lang="en">Dora Zemon<span class="full-stop" aria-hidden="true"></span></h1>
+      <p class="bio">喜欢动手做东西，也喜欢带着相机出门。<br>这里放着我的工程、照片和每周的随笔。</p>
+      <div class="contact" aria-label="联系方式">
+        <a class="github" href="https://github.com/DoraZemon" target="_blank" rel="noopener noreferrer" aria-label="打开我的 GitHub 主页（新标签页）">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+            <path d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.11.79-.25.79-.56 0-.28-.01-1.04-.02-2.01-3.23.7-3.9-1.56-3.9-1.56-.53-1.34-1.29-1.7-1.29-1.7-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.27.74-1.56-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.31 1.19-3.12-.12-.29-.51-1.48.11-3.08 0 0 .98-.31 3.2 1.19a11.12 11.12 0 0 1 5.82 0c2.21-1.5 3.19-1.19 3.19-1.19.63 1.6.23 2.79.12 3.08a4.5 4.5 0 0 1 1.19 3.12c0 4.46-2.72 5.44-5.3 5.73.42.36.79 1.07.79 2.16l-.02 3.23c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+          </svg>
+          GitHub
+          <svg class="icon diagonal" aria-hidden="true"><use href="#diagonal"/></svg>
+        </a>
+        <div class="email-group">
+          <a class="email" href="mailto:2603495038@qq.com">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="4.5" width="20" height="15" rx="2.5"/>
+              <path d="m3 6 9 7 9-7"/>
+            </svg>
+            <span>2603495038@qq.com</span>
+          </a>
+          <button id="copy-email" title="复制邮箱地址" aria-label="复制邮箱地址" hidden>
+            <svg class="icon copy-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="8" y="8" width="13" height="13" rx="2"/>
+              <path d="M16 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/>
+            </svg>
+            <svg class="icon done-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>
+          </button>
+          <span id="copy-status" role="status"></span>
+        </div>
+        <a class="extra" href="https://gitee.com/zheng-anjiu" target="_blank" rel="noopener noreferrer">Gitee ↗</a>
+      </div>
+    </div>
+    <div class="portrait">
+      <img src="assets/images/dora.webp" alt="穿着橙色卫衣、微笑比耶的 Dora Zemon 像素肖像" width="1254" height="1254" fetchpriority="high">
+      <svg class="spark one" aria-hidden="true"><use href="#spark"/></svg>
+      <svg class="spark two" aria-hidden="true"><use href="#spark"/></svg>
+      <svg class="spark three" aria-hidden="true"><use href="#spark"/></svg>
+    </div>
+  </main>
+  <footer class="wrap footer">
+    <span>© <span id="year">2026</span> Dora Zemon</span>
+    <svg class="signature" viewBox="0 0 16 7" fill="currentColor" aria-hidden="true">
+      <path d="M0 0h2v1h1v1h1v1h1v1H4v1H3v1H2v1H0V6h1V5h1V4h1V3H2V2H1V1H0z"/>
+      <path fill="var(--orange)" d="M7 5h7v2H7z"/>
+    </svg>
+  </footer>
+</body>
+</html>

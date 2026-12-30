@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Dora Zemon 的工程项目和交互示例。">
+  <meta name="theme-color" content="#fcfcfa">
+  <title>工程 · Dora Zemon</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    try {
+      if (localStorage.getItem('dz-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="content.js" defer></script>
+  <script src="site.js" defer></script>
+  <script src="sections.js" defer></script>
+</head>
+<body data-section="engineering">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="diagonal" viewBox="0 0 24 24">
+      <path d="M5 19 19 5M6 5h13v13"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24">
+      <path d="M3 12h18m-8-8 8 8-8 8"/>
+    </symbol>
+  </svg>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="wrap topbar">
+    <a class="brand" href="index.html" aria-label="Dora Zemon 首页">
+      <svg viewBox="0 0 22 10" fill="currentColor" aria-hidden="true">
+        <path fill-rule="evenodd" d="M0 0h6v1h1v1h1v6H7v1H6v1H0zm3 2v6h2V2z"/>
+        <path d="M9 0h8v3h-1v1h-1v1h-1v1h-1v1h-1v1h5v2H9V7h1V6h1V5h1V4h1V3h1V2H9z"/>
+        <path class="brand-dot" d="M19 7h3v3h-3z"/>
+      </svg>
+    </a>
+    <nav aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="engineering.html" aria-current="page">工程</a>
+      <a href="photography.html">摄影</a>
+      <a href="journal.html">周记</a>
+    </nav>
+    <div class="tools">
+      <button id="theme" aria-label="切换到深色模式" title="切换到深色模式">
+        <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.9 13.15A9.05 9.05 0 0 1 10.85 3.1 9 9 0 1 0 20.9 13.15Z"/>
+        </svg>
+        <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.3"/>
+          <path d="M12 1v2M12 21v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <h1 class="page-title">工程<span lang="en">Engineering</span></h1>
+    <div id="entries"></div>
+    <noscript>请启用 JavaScript 来浏览工程内容。</noscript>
+  </main>
+  <footer class="wrap footer">
+    <span>© <span id="year">2026</span> Dora Zemon</span>
+    <button id="to-top">回到顶部 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+  </footer>
+</body>
+</html>
