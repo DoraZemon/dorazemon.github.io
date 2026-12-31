@@ -79,12 +79,37 @@ const portfolio = {
   ],
   "albums": [
     {
+      "id": "cafefa16-9eef-4e5b-89a3-4122e15052b5",
+      "title": "2026->2027",
+      "summary": "跨年夜不尽人意的街拍🥺夜景实在拍不来，纯监控+随手拍/(ㄒoㄒ)/~~"
+    },
+    {
       "id": "landscapes",
       "title": "圣诞·德福巷",
       "summary": "纪念第一次的圣诞夜扫街，Merry Chrismas🎄"
     }
   ],
   "photos": [
+    {
+      "id": "a519ac2f-731f-4ef1-b97c-3b09aa125bd0",
+      "title": "跨年",
+      "date": "2027-01-01",
+      "src": "assets/uploads/e651cdb4cccec64b0be6ff9bfd2715bf94c54afe1d964a74b4d53ac595efabfd.webp",
+      "album": "cafefa16-9eef-4e5b-89a3-4122e15052b5",
+      "credit": "",
+      "alt": "跨年",
+      "caption": ""
+    },
+    {
+      "id": "88448149-2142-4a18-9d8d-737e78e011a1",
+      "title": "朦胧新年",
+      "date": "2026-12-31",
+      "src": "assets/uploads/b74e0db57b4e6fc691714be37a629768a346d96255d41a64381f16befaade2cd.webp",
+      "album": "cafefa16-9eef-4e5b-89a3-4122e15052b5",
+      "credit": "",
+      "alt": "朦胧新年",
+      "caption": ""
+    },
     {
       "id": "b2c789d9-149f-4338-8fb0-8c7afa5ebe60",
       "title": "异乡",

@@ -54,14 +54,15 @@
   activeAlbum=albums.find(a=>a.id===params.get('album'))||null;
   displayed=activeAlbum?portfolio.photos.filter(p=>p.album===activeAlbum.id):portfolio.photos;
   const groups = albums.map(album=>({album,photos:portfolio.photos.filter(p=>p.album===album.id)})).filter(g=>g.photos.length);
-  const cards = [];
   for (const group of groups) {
     const pool = group.photos.slice();
-    const count = Math.min(pool.length,groups.length===1?5:3);
-    group.center = cards.length + Math.floor(count/2);
-    for(let i=0;i<count;i++) cards.push({group,photo:pool.splice(Math.floor(Math.random()*pool.length),1)[0]});
+    group.cards = [];
+    while (pool.length && group.cards.length < 5) {
+      group.cards.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
+    }
+    group.cursor = Math.floor(group.cards.length/2);
   }
-  let cursor = groups[0]?.center || 0, page = 0, layout=activeAlbum?.layout||"grid";
+  let page = 0, layout = activeAlbum?.layout || 'grid', overviewY = 0;
   const address = album => 'photography.html' + (album ? '?album='+encodeURIComponent(album.id) : '');
   const mod = (n,size) => (n%size+size)%size;
   function photographs() {
@@ -70,10 +71,19 @@
       </nav>`;
     document.title = (activeAlbum ? activeAlbum.title + ' · ' : '') + '摄影 · Dora Zemon';
     if (!displayed.length) return navigation + empty('这里还没有公开的照片。');
-    if (!activeAlbum) return navigation + `<section class="orbit" aria-label="环绕画廊">
-      <div class="space">${cards.map(({photo,group},i)=>`<button class="print" data-card="${i}" aria-label="进入${escape(group.album.title)}"><img draggable="false" alt="${escape(photo.alt)}" data-src="${escape(photo.src)}"><span>${escape(group.album.title)}</span></button>`).join('')}</div>
-      <div class="dial"><button data-step="-1" aria-label="向左旋转">←</button><button class="enter" aria-live="polite"></button><button data-step="1" aria-label="向右旋转">→</button></div>
-      <p class="orbit-tip">滚轮或左右拖动旋转 · 点击照片进入专栏</p></section>`;
+    if (!activeAlbum) return navigation + `<p class="orbit-tip">在照片上滚动或左右拖动旋转 · 点击进入专栏</p>` +
+      groups.map(({album,photos,cards},row)=>`
+        <section class="orbit" data-row="${row}" aria-label="${escape(album.title)}">
+          <header class="orbit-head">
+            <h2><a class="enter" data-album="${albums.indexOf(album)}" href="${address(album)}">${escape(album.title)} ${diagonal}</a></h2>
+            <small>${photos.length} 张</small>
+            ${cards.length>1 ? '<div class="dial"><button data-step="-1" aria-label="向左旋转">←</button><button data-step="1" aria-label="向右旋转">→</button></div>' : ''}
+          </header>
+          <div class="space">${cards.map(photo=>`
+            <button class="print" data-album="${albums.indexOf(album)}" aria-label="进入${escape(album.title)} · ${escape(photo.title)}">
+              <img draggable="false" loading="${row===0?'eager':'lazy'}" alt="${escape(photo.alt)}" src="${escape(photo.src)}">
+            </button>`).join('')}</div>
+        </section>`).join('');
     const intro = activeAlbum.summary ? `<p class="album-copy">${escape(activeAlbum.summary)}</p>` : '';
     const modes = Object.entries({grid:'网格排列',horizontal:'横屏翻页',vertical:'竖屏滚动'});
     return navigation + intro + `<div class="view-tools"><button data-album="-1">← 环绕画廊</button>
@@ -85,48 +95,38 @@
       ${layout==='horizontal'?`<div class="dial"><button data-step="-1" aria-label="上一张">←</button><span class="position" aria-live="polite">${page+1} / ${displayed.length}</span><button data-step="1" aria-label="下一张">→</button></div>`:''}
       </div>`;
   }
-  function arrange(offset=0) {
-    const space=$('.space');
-    if (!space) return;
-    const grouped=groups.length>1;
-    const n=grouped ? groups.length : cards.length;
+  const rowGroup = row => groups[Number(row.dataset.row)];
+  function arrangeRow(row, offset=0) {
+    const space=row.querySelector('.space');
+    const {cards,cursor}=rowGroup(row);
+    const n=cards.length;
     const width=space.clientWidth;
     const mobile=width<620;
-    const size=width*(grouped ? (mobile ? .49 : .246) : (mobile ? .65 : .32));
-    const radius=size*(grouped ? 2.5 : 1.9);
-    const angle=grouped ? .81 : .54;
+    const size=width*(mobile ? (n===2 ? .51 : .65) : .32);
+    const radius=size*1.9;
     space.style.perspective=radius*1.8+'px';
     space.style.setProperty('--size',size+'px');
-    space.classList.toggle('clustered',grouped);
-    const group=cards[cursor].group;
-    const current=grouped ? groups.indexOf(group) : cursor;
     space.querySelectorAll('.print').forEach((el,i)=>{
-      const owner=cards[i].group;
-      const index=grouped ? groups.indexOf(owner) : i;
-      const slot=grouped ? i-owner.center : 0;
-      const d=n===2 ? index-current : mod(index-current+Math.floor(n/2),n)-Math.floor(n/2);
-      const near=Math.abs(d)<=(grouped?1:2);
-      el.style.visibility=near?'visible':'hidden';
-      el.tabIndex=near && !slot ? 0 : -1;
-      if(!near) return;
-      const img=el.querySelector('img');
-      if (!img.hasAttribute('src')) img.src=img.dataset.src;
-      const a=(d+offset)*angle;
-      const x=n===2 ? (index-.5)*width*(mobile ? .61 : .48)+offset*size : Math.sin(a)*radius;
-      const z=(Math.cos(a)-1)*radius;
-      const tilt=slot*7;
-      el.style.transform='translate(-50%,-50%) translate3d('+x+'px,0,'+z+'px) rotateY('+a*.76+'rad) translate3d('+(size*slot*.31)+'px,0,'+(-Math.abs(slot)*size*.2)+'px) rotateZ('+tilt+'deg)';
-      el.style.zIndex=10-3*Math.abs(d)-Math.abs(slot);
+      const d=mod(i-cursor+Math.floor(n/2),n)-Math.floor(n/2);
+      const a=(d+offset)*.54;
+      // A pair swaps foreground and background without duplicating either photo.
+      const pair=n===2;
+      const x=pair ? ((d ? .59 : -.43)+offset*.3)*size : Math.sin(a)*radius;
+      const z=pair ? (d ? -.6 : 0)*size : (Math.cos(a)-1)*radius;
+      const yaw=pair ? (d ? .45 : -.15)+offset*.16 : a*.76;
+      el.style.transform='translate(-50%,-50%) translate3d('+x+'px,0,'+z+'px) rotateY('+yaw+'rad)';
+      el.style.zIndex=10-3*Math.abs(d);
       el.style.filter='brightness('+(d===0?1:Math.abs(d)===1 ? .93 : .78)+')';
-      el.querySelector('span').hidden=!grouped||!!slot||!d;
     });
-    $('.enter').innerHTML=escape(group.album.title)+' <small>'+group.photos.length+' 张 ↗</small>';
-    document.querySelectorAll('.orbit [data-step]').forEach(b=>b.disabled=n<2);
   }
-  function step(delta) {
-    if (!activeAlbum && cards.length) {
-      cursor=groups.length>1 ? groups[mod(groups.indexOf(cards[cursor].group)+delta,groups.length)].center : mod(cursor+delta,cards.length);
-      arrange();
+  function arrange() {
+    document.querySelectorAll('.orbit').forEach(row=>arrangeRow(row));
+  }
+  function step(delta,row) {
+    if (!activeAlbum && row) {
+      const group=rowGroup(row);
+      group.cursor=mod(group.cursor+delta,group.cards.length);
+      arrangeRow(row);
     } else if (layout==='horizontal' && displayed.length) {
       const nodes=document.querySelectorAll('.collection .photo');
       nodes[page].hidden=true;
@@ -136,16 +136,15 @@
     }
   }
   function focusAlbum(album,push=true) {
+    if (!activeAlbum) overviewY=window.scrollY;
     activeAlbum=album||null;
     displayed=album?portfolio.photos.filter(p=>p.album===album.id):portfolio.photos;
-    const group=groups.find(g=>g.album===album);
-    if(group && cards[cursor]?.group!==group) cursor=group.center;
     layout=album?.layout||'grid';
     page=0;
     if(push) history.pushState({},'',address(album));
     $('#entries').innerHTML=photographs();
     arrange();
-    if ($('#entries').getBoundingClientRect().top<0) window.scrollTo(0,Math.max(0,main.offsetTop-12));
+    window.scrollTo({top:activeAlbum ? 0 : overviewY, behavior:'instant'});
   }
   function bindGallery() {
     const root=$('#entries');
@@ -156,31 +155,33 @@
       const id=new URLSearchParams(location.search).get('album');
       focusAlbum(albums.find(a=>a.id===id),false);
     });
-    let start=null, ignore=false;
+    let start=null, ignore=false, dragRow=null;
     root.addEventListener('pointerdown',e=>{
       ignore=false;
       if(!e.target.closest('.space,.horizontal .photo')||!e.isPrimary)return;
+      dragRow=e.target.closest('.orbit');
+      if (dragRow && rowGroup(dragRow).cards.length<2) return;
       start=e.clientX;
     });
     root.addEventListener('pointermove',e=>{
       if(start===null||!e.isPrimary)return;
       const dx=e.clientX-start;
       if(Math.abs(dx)>8){
-        $('.space')?.classList.add('dragging');
+        dragRow?.querySelector('.space').classList.add('dragging');
         ignore=true;
         root.setPointerCapture(e.pointerId);
-        if(!activeAlbum)arrange(Math.max(-1,Math.min(1,dx/220)));
+        if(dragRow)arrangeRow(dragRow,Math.max(-1,Math.min(1,dx/220)));
       }
     });
     root.addEventListener('pointerup',e=>{
       if(start===null)return;
       const dx=e.clientX-start;
       start=null;
-      $('.space')?.classList.remove('dragging');
-      if(Math.abs(dx)>36)step(dx<0?1:-1);
+      dragRow?.querySelector('.space').classList.remove('dragging');
+      if(Math.abs(dx)>36)step(dx<0?1:-1,dragRow);
       else arrange();
     });
-    root.addEventListener('pointercancel',()=>{start=null;$('.space')?.classList.remove('dragging');arrange()});
+    root.addEventListener('pointercancel',()=>{start=null;dragRow?.querySelector('.space').classList.remove('dragging');arrange()});
     root.addEventListener('dragstart',e=>e.preventDefault());
     root.addEventListener('click',e=>{
       if(ignore&&e.detail){ignore=false;e.stopPropagation();return}
@@ -188,16 +189,15 @@
       if(!btn||e.ctrlKey||e.metaKey||e.shiftKey)return;
       const d=btn.dataset;
       if('album' in d){e.preventDefault();focusAlbum(albums[Number(d.album)])}
-      else if('card' in d||btn.matches('.enter'))focusAlbum(cards[Number(d.card??cursor)].group.album);
-      else if(d.step)step(Number(d.step));
+      else if(d.step)step(Number(d.step),btn.closest('.orbit'));
       else if(d.layout){layout=d.layout;root.innerHTML=photographs();root.querySelector('[data-layout="'+layout+'"]').focus({preventScroll:true})}
     });
     // Leave the toolbar, grid and vertical feed to normal page scrolling.
     let wheelArea, lastWheel = 0, distance = 0, direction = 0, lastStep = 0;
     root.addEventListener('wheel', e => {
       if (e.ctrlKey || e.metaKey || dialog.open) return;
-      const area = e.target.closest('.orbit, .collection.horizontal');
-      if (!area || (activeAlbum ? displayed.length : cards.length) < 2) return;
+      const area = activeAlbum ? e.target.closest('.collection.horizontal') : e.target.closest('.print')?.closest('.orbit');
+      if (!area || (activeAlbum ? displayed.length : rowGroup(area).cards.length) < 2) return;
       const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
       if (!delta) return;
       e.preventDefault();
@@ -216,12 +216,18 @@
       if (distance < 36) return;
       distance = 0;
       lastStep = now;
-      step(sign);
+      step(sign,area);
     }, {passive:false});
     document.addEventListener('keydown',e=>{
       if(dialog.open||e.altKey||e.ctrlKey||e.metaKey)return;
       if(e.key==='Escape'&&activeAlbum)focusAlbum(null);
-      if(e.key==='ArrowLeft'||e.key==='ArrowRight')step(e.key==='ArrowRight'?1:-1);
+      if(e.key==='ArrowLeft'||e.key==='ArrowRight') {
+        const rows=[...root.querySelectorAll('.orbit')];
+        const distance=row=>Math.abs(row.getBoundingClientRect().top+row.offsetHeight/2-innerHeight/2);
+        const row=e.target.closest('.orbit') || root.querySelector('.orbit:hover') ||
+          rows.sort((a,b)=>distance(a)-distance(b))[0];
+        step(e.key==='ArrowRight'?1:-1,row);
+      }
     });
   }
 
