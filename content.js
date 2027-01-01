@@ -91,6 +91,26 @@ const portfolio = {
   ],
   "photos": [
     {
+      "id": "b058200d-d4bb-434b-97f8-520012205f55",
+      "title": "游乐园",
+      "date": "2027-01-01",
+      "src": "assets/uploads/59b28d0e8f86c0cf92c94972f8d0392d1e314f7161ef622172456cabafbe7c7d.webp",
+      "album": "cafefa16-9eef-4e5b-89a3-4122e15052b5",
+      "credit": "",
+      "alt": "游乐园",
+      "caption": ""
+    },
+    {
+      "id": "c9d10284-a7f1-40b4-b704-fb5a10935196",
+      "title": "火",
+      "date": "2027-01-01",
+      "src": "assets/uploads/97aab840d9f9ae61fc8391b3a0cc863df21d791ef7fd4975b49c3d6e51615319.webp",
+      "album": "cafefa16-9eef-4e5b-89a3-4122e15052b5",
+      "credit": "",
+      "alt": "火",
+      "caption": ""
+    },
+    {
       "id": "a519ac2f-731f-4ef1-b97c-3b09aa125bd0",
       "title": "跨年",
       "date": "2027-01-01",
